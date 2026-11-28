@@ -1,0 +1,14 @@
+{
+  "total_sales": 533666024.35,
+  "total_profit": 79708734.91,
+  "orders_count": 5000,
+  "top_categories": {
+    "Home Decor": 57233222.35,
+    "Furniture": 56647187.9,
+    "Clothing": 55053908.3,
+    "Books": 54932643.0,
+    "Kitchen": 54227902.3
+  },
+  "best_day": "Monday",
+  "monthly_change_pct": -22.2
+}

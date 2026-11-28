@@ -1,0 +1,165 @@
+{
+  "name": "Monthly Sales Report",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "88887e71-8bc2-4715-a9ff-c98fc8360c68",
+              "name": "report",
+              "value": "{   \"total_sales\": 533666024.35,   \"total_profit\": 79708734.91,   \"orders_count\": 5000,   \"top_categories\": {     \"Home Decor\": 57233222.35,     \"Furniture\": 56647187.9,     \"Clothing\": 55053908.3,     \"Books\": 54932643.0,     \"Kitchen\": 54227902.3   },   \"best_day\": \"Monday\",   \"monthly_change_pct\": -22.2 }",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "5f28f0c5-a834-4dd8-9422-b3435e1df8b6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=أنت محلل مبيعات لمتجر إلكتروني. هتستلم بيانات المبيعات بصيغة JSON.\nاكتب ملخصاً بالعربي المصري البسيط، في 4 أو 5 جمل بالكتير، فيه:\n1. إجمالي المبيعات والأرباح (اكتب الرقم من غير ذكر عملة).\n2. أكتر فئة مبيعاً.\n3. أحسن يوم من أيام الأسبوع.\n4. التغير الشهري (monthly_change_pct) بين آخر شهرين كاملين، وقول إنه شهري مش أسبوعي.\n5. توصية واحدة عملية لصاحب المتجر.\nقواعد: متخترعش أرقام أو عملة من عندك، واستخدم أسماء الفئات زي ما هي في البيانات.\n{{ $json.report }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        0
+      ],
+      "id": "74b1939f-4385-4654-8724-e0a8baf61f75",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        208
+      ],
+      "id": "a461b277-587d-4bb1-a552-d233d04b3488",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "lX5VdRd29KJCVyFK",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@gmail.com",
+        "subject": "Monthly sales Report",
+        "message": "={{ $json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "6b128ef1-e562-40c7-9035-515ead15b4b5",
+      "name": "Send a message",
+      "webhookId": "bd7d1249-4747-4600-8a62-86edbe7b784e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5siJ5kegkxLE7zOL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8dfc6133-642e-4f14-be86-6be4fecc0761",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "36c654e9-16f2-4112-a16d-9c38dd8e61c1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4056c46a812e1fc10ab1eff600dd483e8a8d7329995e37d9083d1bb7e5c697d5"
+  },
+  "nodeGroups": [],
+  "id": "ZE0RVqXkjD6LoHlL",
+  "tags": []
+}
