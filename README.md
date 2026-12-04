@@ -41,4 +41,4 @@ Python (pandas, matplotlib), n8n, Google Gemini API, Gmail
 - Attach the charts to the email
 
 ## Author
-Your Name
+Salma Swelam
